@@ -1,13 +1,13 @@
 import {MapPin, Phone, Globe, Info} from 'lucide-react';
 
 interface HeroSectionProps {
-    onContactClick: () => void;
+    // onContactClick: () => void;
     onAboutClick: () => void;
-    onLanguageToggle: () => void;
-    currentLanguage: 'uk' | 'en';
+    // onLanguageToggle: () => void;
+    // currentLanguage: 'uk' | 'en';
 }
 
-export function HeroSection({ onContactClick, onAboutClick, onLanguageToggle, currentLanguage }: HeroSectionProps) {
+export function HeroSection({ onAboutClick }: HeroSectionProps) {
     return (
         <header className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-500 to-amber-400 text-white pb-10">
             {/* Decorative Elements */}
@@ -26,43 +26,36 @@ export function HeroSection({ onContactClick, onAboutClick, onLanguageToggle, cu
                             </div>
                         </div>
                         <div>
-                            <div className="text-white/90 text-sm">{`КП "Інститут розвитку міста та цифрової трансформації" ЧМР`}</div>
-                            <h1 className="text-white">Черкаська територіальна громада</h1>
+                            <div className="text-white/90 text-sm">Комунальне підприємство Черкаської міської ради</div>
+                            <h1 className="text-white text-lg">Інститут розвитку міста та цифрової трансформації</h1>
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-3">
+                    <div className="flex flex-wrap gap-5">
                         <button
-                            onClick={onContactClick}
-                            className="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-colors flex items-center gap-2"
-                        >
-                            <Phone className="w-4 h-4" />
-                            <span className="hidden sm:inline">Контакти</span>
-                        </button>
-                        <button
-                            onClick={onContactClick}
-                            className="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-colors flex items-center gap-2"
+                            onClick={onAboutClick}
+                            className="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-colors flex items-center gap-2 hover:pointer"
                         >
                             <Info className="w-4 h-4" />
                             <span className="hidden sm:inline">Про портал</span>
                         </button>
-                        <button
+                        {/* <button
                             onClick={onLanguageToggle}
                             className="px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-colors flex items-center gap-2"
                         >
                             <Globe className="w-4 h-4" />
                             <span className="hidden sm:inline">{currentLanguage === 'uk' ? 'EN' : 'UA'}</span>
-                        </button>
+                        </button> */}
                     </div>
                 </div>
 
                 {/* Hero Content */}
-                <div className="max-w-3xl">
+                <div className="max-w-3xl mt-[50px]">
                     <h2 className="text-3xl lg:text-4xl text-white mb-4">
-                        Портал доступу до електронних сервісів громади
+                        Ваш путівник до електронних сервісів громади 
                     </h2>
                     <p className="text-lg text-white/90 mb-8">
-                        Знайдіть та отримайте доступ до понад 50 державних послуг, онлайн-сервісів та інформаційних ресурсів громади
+                        Знайдіть та отримайте доступ до різних державних послуг, онлайн-сервісів та інформаційних ресурсів громади
                     </p>
 
                 </div>
@@ -70,7 +63,7 @@ export function HeroSection({ onContactClick, onAboutClick, onLanguageToggle, cu
                 {/* Location Info */}
                 <div className="mt-8 flex items-center gap-2 text-white/80">
                     <MapPin className="w-4 h-4" />
-                    <span>Україна, м. Черкаси</span>
+                    <span>Черкаська міська територіальна громада</span>
                 </div>
             </div>
 

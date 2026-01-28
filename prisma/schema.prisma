@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+model Settings {
+  id                Int      @id @default(1)
+  communityName     String   @default("Черкаська міська територіальна громада")
+  title             String   @default("Ваш путівник до електронних сервісів громади")
+  subtitle          String   @db.Text @default("Знайдіть та отримайте доступ до різних державних послуг, онлайн-сервісів та інформаційних ресурсів громади")
+  portalDescription String   @default("Єдиний портал доступу до муніципальних послуг")
+  contactMail       String   @default("irm.chmr@gmail.com")
+  aboutDescription  String   @db.Text @default("Портал доступу до електронних сервісів громади — це єдина інформаційно-сервісна платформа, створена для мешканців Черкаської територіальної громади. Головна мета проєкту — забезпечити швидкий, зручний та прозорий доступ до муніципальних послуг, державних сервісів та актуальної інформації про життя міста в цифровому форматі.")
+  orgName           String   @db.Text @default("Комунальне підприємство «Інститут розвитку міста та цифрової трансформації» Черкаської міської ради")
+  ideaAuthor        String   @default("Катерина Холупняк")
+  contentAuthors    String[]
+  developers        String[]
+
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        String @id @default(uuid())
+  slug      String @unique
+  title     String
+  icon      String
+  color     String
+  iconColor String
+
+  subCategories SubCategory[]
+  resources     Resource[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SubCategory {
+  id    String @id @default(uuid())
+  slug  String @unique
+  title String
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  resources Resource[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Resource {
+  id           String  @id @default(uuid())
+  slug         String  @unique
+  name         String
+  description  String?
+  url          String
+  address      String?
+  phone        String?
+  rating       Float?  @default(0)
+  workingHours String?
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  subCategoryId String?
+  subCategory   SubCategory? @relation(fields: [subCategoryId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
